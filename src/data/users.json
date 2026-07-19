@@ -1,0 +1,14 @@
+[
+  { "id": "u-1001", "name": "Priya Nair", "email": "priya.nair@meridianco.com", "role": "Admin", "status": "Active", "plan": "Enterprise", "lastActive": "2026-07-15T09:12:00Z", "joined": "2023-02-11" },
+  { "id": "u-1002", "name": "Daniel Cho", "email": "daniel.cho@meridianco.com", "role": "Editor", "status": "Active", "plan": "Growth", "lastActive": "2026-07-14T18:44:00Z", "joined": "2023-05-02" },
+  { "id": "u-1003", "name": "Maya Ferreira", "email": "maya.ferreira@meridianco.com", "role": "Viewer", "status": "Invited", "plan": "Growth", "lastActive": null, "joined": "2026-07-10" },
+  { "id": "u-1004", "name": "Tom Whitfield", "email": "tom.whitfield@meridianco.com", "role": "Editor", "status": "Suspended", "plan": "Starter", "lastActive": "2026-06-02T11:03:00Z", "joined": "2022-11-19" },
+  { "id": "u-1005", "name": "Sara Lindqvist", "email": "sara.lindqvist@meridianco.com", "role": "Admin", "status": "Active", "plan": "Enterprise", "lastActive": "2026-07-16T07:20:00Z", "joined": "2021-08-30" },
+  { "id": "u-1006", "name": "Kwame Asante", "email": "kwame.asante@meridianco.com", "role": "Viewer", "status": "Active", "plan": "Starter", "lastActive": "2026-07-13T14:55:00Z", "joined": "2024-01-22" },
+  { "id": "u-1007", "name": "Elena Petrova", "email": "elena.petrova@meridianco.com", "role": "Editor", "status": "Active", "plan": "Growth", "lastActive": "2026-07-15T21:10:00Z", "joined": "2023-09-14" },
+  { "id": "u-1008", "name": "Ravi Subramaniam", "email": "ravi.subramaniam@meridianco.com", "role": "Viewer", "status": "Invited", "plan": "Starter", "lastActive": null, "joined": "2026-07-12" },
+  { "id": "u-1009", "name": "Hannah Becker", "email": "hannah.becker@meridianco.com", "role": "Admin", "status": "Active", "plan": "Enterprise", "lastActive": "2026-07-16T06:02:00Z", "joined": "2020-04-07" },
+  { "id": "u-1010", "name": "Lucas Moreira", "email": "lucas.moreira@meridianco.com", "role": "Editor", "status": "Suspended", "plan": "Growth", "lastActive": "2026-05-28T10:00:00Z", "joined": "2022-03-16" },
+  { "id": "u-1011", "name": "Yuki Tanaka", "email": "yuki.tanaka@meridianco.com", "role": "Viewer", "status": "Active", "plan": "Starter", "lastActive": "2026-07-11T08:30:00Z", "joined": "2024-06-01" },
+  { "id": "u-1012", "name": "Grace Okafor", "email": "grace.okafor@meridianco.com", "role": "Editor", "status": "Active", "plan": "Growth", "lastActive": "2026-07-16T02:41:00Z", "joined": "2023-12-05" }
+]

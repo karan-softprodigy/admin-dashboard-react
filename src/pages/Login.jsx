@@ -1,20 +1,20 @@
-import { useState } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext.jsx';
-import { Button } from '../components/ui/Button.jsx';
+import { useState } from "react";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
+import { Button } from "../components/ui/Button.jsx";
 
 export default function Login() {
   const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [email, setEmail] = useState('admin@meridianco.com');
-  const [password, setPassword] = useState('demo1234');
+  const [email, setEmail] = useState("admin@meridianco.com");
+  const [password, setPassword] = useState("demo1234");
   const [error, setError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (isAuthenticated) {
-    return <Navigate to={location.state?.from ?? '/'} replace />;
+    return <Navigate to={location.state?.from ?? "/"} replace />;
   }
 
   async function handleSubmit(event) {
@@ -23,7 +23,7 @@ export default function Login() {
     setError(null);
     try {
       await login({ email, password });
-      navigate(location.state?.from ?? '/', { replace: true });
+      navigate(location.state?.from ?? "/", { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -40,13 +40,12 @@ export default function Login() {
         </div>
 
         <h1 className="text-xl font-semibold">Sign in to your console</h1>
-        <p className="mt-1 text-sm text-ink-soft dark:text-white/50">
-          Use the demo credentials pre-filled below.
-        </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <label className="block">
-            <span className="text-xs font-medium text-ink-soft dark:text-white/50">Email</span>
+            <span className="text-xs font-medium text-ink-soft dark:text-white/50">
+              Email
+            </span>
             <input
               type="email"
               value={email}
@@ -56,7 +55,9 @@ export default function Login() {
             />
           </label>
           <label className="block">
-            <span className="text-xs font-medium text-ink-soft dark:text-white/50">Password</span>
+            <span className="text-xs font-medium text-ink-soft dark:text-white/50">
+              Password
+            </span>
             <input
               type="password"
               value={password}
@@ -69,7 +70,7 @@ export default function Login() {
           {error && <p className="text-sm text-danger">{error}</p>}
 
           <Button type="submit" disabled={isSubmitting} className="w-full">
-            {isSubmitting ? 'Signing in...' : 'Sign in'}
+            {isSubmitting ? "Signing in..." : "Sign in"}
           </Button>
         </form>
       </div>

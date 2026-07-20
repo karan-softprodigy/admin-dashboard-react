@@ -1,5 +1,10 @@
-import usersSeed from '../data/users.json';
-import { revenueByMonth, planDistribution, summaryStats, recentActivity } from '../data/metrics.js';
+import usersSeed from "../data/users.json";
+import {
+  revenueByMonth,
+  planDistribution,
+  summaryStats,
+  recentActivity,
+} from "../data/metrics.js";
 
 const NETWORK_DELAY_MS = 450;
 let users = [...usersSeed];
@@ -11,23 +16,23 @@ function wait(ms) {
 async function simulateRequest(payload, { failRate = 0 } = {}) {
   await wait(NETWORK_DELAY_MS);
   if (Math.random() < failRate) {
-    throw new Error('Request failed. The server did not respond.');
+    throw new Error("Request failed. The server did not respond.");
   }
   return payload;
 }
 
 // --- Auth -------------------------------------------------------------
 
-const DEMO_CREDENTIALS = { email: 'admin@meridianco.com', password: 'demo1234' };
+const CREDENTIALS = { email: "admin@meridianco.com", password: "demo1234" };
 
 export async function login({ email, password }) {
   await wait(NETWORK_DELAY_MS);
-  if (email !== DEMO_CREDENTIALS.email || password !== DEMO_CREDENTIALS.password) {
-    throw new Error('Invalid email or password.');
+  if (email !== CREDENTIALS.email || password !== CREDENTIALS.password) {
+    throw new Error("Invalid email or password.");
   }
   return {
-    token: 'demo-token-' + Date.now(),
-    user: { name: 'Hannah Becker', email, role: 'Admin' }
+    token: "token-" + Date.now(),
+    user: { name: "Hannah Becker", email, role: "Admin" },
   };
 }
 
@@ -40,13 +45,14 @@ export async function fetchUsers({ search, role, status } = {}) {
     const term = search.trim().toLowerCase();
     result = result.filter(
       (user) =>
-        user.name.toLowerCase().includes(term) || user.email.toLowerCase().includes(term)
+        user.name.toLowerCase().includes(term) ||
+        user.email.toLowerCase().includes(term),
     );
   }
-  if (role && role !== 'All') {
+  if (role && role !== "All") {
     result = result.filter((user) => user.role === role);
   }
-  if (status && status !== 'All') {
+  if (status && status !== "All") {
     result = result.filter((user) => user.status === status);
   }
 
@@ -59,7 +65,10 @@ export async function fetchUserById(id) {
 
 export async function updateUserStatus(id, status) {
   users = users.map((user) => (user.id === id ? { ...user, status } : user));
-  return simulateRequest(users.find((user) => user.id === id), { failRate: 0.05 });
+  return simulateRequest(
+    users.find((user) => user.id === id),
+    { failRate: 0.05 },
+  );
 }
 
 export async function deleteUser(id) {
@@ -74,6 +83,6 @@ export async function fetchDashboardMetrics() {
     summaryStats,
     revenueByMonth,
     planDistribution,
-    recentActivity
+    recentActivity,
   });
 }
